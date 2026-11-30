@@ -604,3 +604,8 @@ img { max-width: 100%; display: block; }
 @media (max-width: 860px) {
   .hero-photos.hero-single { height: 360px; min-height: 0; }
 }
+
+/* おもろPASSへのリンク（トップ） */
+.pass-banner { max-width: 900px; margin: 0 auto; text-align: center; padding: 26px 22px 28px; background: #fff; border: 2px solid var(--accent-orange); border-radius: 16px; }
+.pass-banner h2 { margin: 0 0 8px; color: #c2561a; }
+.pass-banner p { margin: 0 0 18px; color: #4a3a22; }
