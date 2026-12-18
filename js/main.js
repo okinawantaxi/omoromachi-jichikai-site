@@ -24,6 +24,7 @@
     initOshiraseList();
     initTopOshiraseList();
     initEventList();
+    initEventDetail();
   });
 
   /* ---------- microCMS 基本設定 ---------- */
@@ -324,6 +325,67 @@
       });
   }
 
+  /* ---------- event-detail.html: イベントの詳しい内容 ---------- */
+  function initEventDetail() {
+    var container = document.getElementById("event-detail");
+    if (!container) return;
+
+    var id = new URLSearchParams(location.search).get("id") || "";
+    var notFound = "このイベントは見つかりませんでした。イベント一覧からえらび直してください。";
+    if (!/^[A-Za-z0-9_-]+$/.test(id)) {
+      showEmptyState(container, notFound);
+      return;
+    }
+
+    fetch(MICROCMS_BASE_URL + "event/" + id, { headers: { "X-MICROCMS-API-KEY": MICROCMS_API_KEY } })
+      .then(function (res) {
+        if (res.status === 404) return null;
+        if (!res.ok) throw new Error("microCMS API error (event detail): " + res.status);
+        return res.json();
+      })
+      .then(function (item) {
+        if (!item) {
+          showEmptyState(container, notFound);
+          return;
+        }
+        renderEventDetail(container, item);
+      })
+      .catch(function (err) {
+        console.error("イベントの取得に失敗しました:", err);
+        showEmptyState(container, "現在イベント情報を読み込めません。時間をおいて再度お試しください。");
+      });
+  }
+
+  function renderEventDetail(container, item) {
+    container.innerHTML = "";
+    container.classList.remove("is-message");
+
+    var dateEl = document.createElement("span");
+    dateEl.className = "card-date";
+    dateEl.textContent = formatDate(item.date);
+    container.appendChild(dateEl);
+
+    var titleEl = document.createElement("h1");
+    titleEl.className = "mincho";
+    titleEl.textContent = item.title || "";
+    container.appendChild(titleEl);
+
+    var bodyEl = document.createElement("div");
+    bodyEl.className = "detail-body";
+    bodyEl.innerHTML = formatBodyHtml(item.body);
+
+    // 画像欄だけに画像があるときは、本文の上に表示する
+    var imageData = getImageField(item);
+    if (imageData && !imageData.fromBody) {
+      var img = document.createElement("img");
+      img.src = imageData.url;
+      img.alt = item.title || "";
+      bodyEl.insertBefore(img, bodyEl.firstChild);
+    }
+    container.appendChild(bodyEl);
+    document.title = (item.title || "イベント") + "｜おもろまち自治会";
+  }
+
   function renderEventCards(container, items, emptyMessage) {
     container.innerHTML = "";
     container.classList.remove("is-message");
@@ -365,6 +427,18 @@
       excerptEl.textContent = excerptFromHtml(item.body, 80);
       body.appendChild(excerptEl);
 
+      // カードのどこを押しても、詳しいページへ移動する
+      var moreEl = document.createElement("p");
+      moreEl.className = "card-more";
+      var moreLink = document.createElement("a");
+      moreLink.className = "card-link";
+      moreLink.href = "event-detail.html?id=" + encodeURIComponent(item.id);
+      moreLink.textContent = "くわしく読む →";
+      moreLink.setAttribute("aria-label", (item.title || "イベント") + "をくわしく読む");
+      moreEl.appendChild(moreLink);
+      body.appendChild(moreEl);
+
+      article.classList.add("is-clickable");
       article.appendChild(body);
       container.appendChild(article);
     });

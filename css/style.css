@@ -609,3 +609,19 @@ img { max-width: 100%; display: block; }
 .pass-banner { max-width: 900px; margin: 0 auto; text-align: center; padding: 26px 22px 28px; background: #fff; border: 2px solid var(--accent-orange); border-radius: 16px; }
 .pass-banner h2 { margin: 0 0 8px; color: #c2561a; }
 .pass-banner p { margin: 0 0 18px; color: #4a3a22; }
+
+/* イベント一覧: カード全体を押せるようにする */
+.card.is-clickable { position: relative; cursor: pointer; transition: transform .15s, box-shadow .15s; }
+.card.is-clickable:hover { transform: translateY(-2px); box-shadow: 0 8px 20px rgba(45,74,62,.18); }
+.card.is-clickable .card-more { margin-top: auto; padding-top: 12px; font-weight: 700; }
+.card-link::after { content: ""; position: absolute; inset: 0; }
+
+/* イベントの詳しいページ */
+.detail-back { max-width: 760px; margin: 0 auto 16px; }
+.detail-card { max-width: 760px; margin: 0 auto; background: #fff; border: 1px solid var(--border-soft); border-radius: var(--radius); padding: 26px 24px 30px; }
+.detail-card h1 { font-size: clamp(1.35rem, 4vw, 1.9rem); margin: 6px 0 20px; color: var(--green-deep); line-height: 1.5; }
+.detail-body { font-size: 1.05rem; line-height: 1.9; color: #2f3b34; overflow-wrap: anywhere; }
+.detail-body img { display: block; max-width: 100%; height: auto; margin: 0 auto 18px; border-radius: 10px; }
+.detail-body p { margin: 0 0 18px; }
+.detail-body a { color: var(--green-deep); font-weight: 700; text-decoration: underline; }
+.detail-card.is-message { text-align: center; color: #5a685f; }
